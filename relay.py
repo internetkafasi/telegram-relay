@@ -1,4 +1,4 @@
-﻿"""
+"""
 Telegram Bot API relay with IP allowlist.
 
 Env:
@@ -43,7 +43,7 @@ def client_ip(request: Request) -> str:
 
 @app.middleware("http")
 async def allowlist_middleware(request: Request, call_next):
-    if ALLOWLIST:
+    if ALLOWLIST and request.url.path != "/relay-health":
         ip = client_ip(request)
         if ip not in ALLOWLIST:
             return Response(
