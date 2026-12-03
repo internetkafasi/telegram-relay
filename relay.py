@@ -25,6 +25,11 @@ UPSTREAM = os.environ.get(
 app = FastAPI()
 
 
+@app.get("/relay-health")
+async def health():
+    return {"ok": True}
+
+
 @app.api_route(
     "/{path:path}",
     methods=["GET", "POST"],
@@ -64,8 +69,3 @@ async def relay(path: str, request: Request):
                     "Content-Type"
                 ),
             )
-
-
-@app.get("/relay-health")
-async def health():
-    return {"ok": True}
